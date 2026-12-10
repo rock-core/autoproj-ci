@@ -19,7 +19,7 @@ jobs:
       uses: ruby/setup-ruby@v1
       with:
         ruby-version: ${{ matrix.ruby-version }}
-    - name: Remove vscode gems
+    - name: Skip vscode gems group
       run: bundle config set --local without vscode
     - name: Install dependencies
       run: bundle install
