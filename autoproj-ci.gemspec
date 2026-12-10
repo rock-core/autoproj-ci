@@ -9,7 +9,7 @@ Gem::Specification.new do |spec|
     spec.version       = Autoproj::CI::VERSION
     spec.authors       = ["Sylvain Joyeux"]
     spec.email         = ["sylvain.joyeux@tidewise.io"]
-    spec.required_ruby_version = ">= 2.5"
+    spec.required_ruby_version = ">= 2.7"
 
     spec.homepage      = "https://github.com/rock-core/autoproj-ci"
     spec.summary       = "plugin that provide subcommand useful in CI environments"
@@ -35,7 +35,7 @@ Gem::Specification.new do |spec|
 
     spec.add_dependency "autoproj"
     spec.add_development_dependency "bundler"
-    spec.add_development_dependency "flexmock"
+    spec.add_development_dependency "flexmock", ">= 2.4.0"
     spec.add_development_dependency "minitest", "~> 5.0"
     spec.add_development_dependency "rake"
     spec.add_development_dependency "timecop"
