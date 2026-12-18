@@ -505,6 +505,35 @@ module Autoproj::CLI # rubocop:disable Style/ClassAndModuleChildren
                 "test", report_path_accessor: ->(ws) { ws.utility_report_path("test") }
             )
 
+            it "preserves current durations and removes cached durations" do
+                make_cache_pull(
+                    { "build" => { "invoked" => true, "duration_seconds" => 10 } }
+                )
+                make_import_report(add: { "duration_seconds" => 1.25 })
+                report = @cli.consolidated_report["packages"]["a"]
+                assert_equal 1.25, report["import"]["duration_seconds"]
+                assert report["build"]["cached"]
+                refute report["build"].key?("duration_seconds")
+            end
+
+            it "retains timings when a build fails before installation is invoked" do
+                make_build_report(add: {
+                                      "invoked" => false, "success" => false,
+                                      "duration_seconds" => 2.5
+                                  })
+                phase = @cli.consolidated_report["packages"]["a"]["build"]
+                refute phase["invoked"]
+                assert_equal 2.5, phase["duration_seconds"]
+            end
+
+            it "does not replace cached phase results with uninvoked phase timings" do
+                make_cache_pull({ "build" => { "invoked" => true, "success" => true } })
+                make_build_report(add: { "invoked" => false, "duration_seconds" => 2.5 })
+                phase = @cli.consolidated_report["packages"]["a"]["build"]
+                assert phase["cached"]
+                refute phase.key?("duration_seconds")
+            end
+
             it "saves a consolidated manifest in report.json" do
                 make_cache_pull
                 make_import_report(add: { "some" => "flag" }, timestamp: Time.now)

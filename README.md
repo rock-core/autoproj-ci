@@ -34,6 +34,15 @@ autoproj build --not this_package that_package
 Passing the options must be done by your build environment. It's not automatically
 handled by the tools
 
+### Phase durations in reports
+
+`autoproj ci create-report` writes a `report.json` with package metadata for
+the `import`, `build`, and `test` phases. With timing-enabled Autobuild and
+Autoproj versions, an executed phase includes `duration_seconds`: the sum of
+its elapsed package actions, excluding scheduler wait. Failed actions are
+included. The field is absent if no timing was measured and is removed from
+cached phase metadata, since that duration belongs to an earlier build.
+
 ## Development
 
 Install the plugin with a `--path` option to use your working checkout

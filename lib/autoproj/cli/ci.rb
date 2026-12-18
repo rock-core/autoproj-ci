@@ -383,6 +383,7 @@ module Autoproj
                     PHASES.each do |phase_name|
                         if (phase_info = info[phase_name])
                             phase_info["cached"] = true
+                            phase_info.delete("duration_seconds")
                         end
                     end
                     false
@@ -392,7 +393,9 @@ module Autoproj
                     report = load_report(path, "#{phase_name}_report")
                     report["packages"].each do |pkg_name, pkg_info|
                         result[pkg_name] ||= {}
-                        if pkg_info["invoked"]
+                        if pkg_info["invoked"] ||
+                           (pkg_info.key?("duration_seconds") &&
+                            !result[pkg_name].key?(phase_name))
                             result[pkg_name][phase_name] = pkg_info.merge(
                                 "cached" => false,
                                 "timestamp" => report["timestamp"]
